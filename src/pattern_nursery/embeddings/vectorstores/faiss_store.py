@@ -82,7 +82,7 @@ class FaissStore(VectorStore):
             query_results = []
             for j in range(len(indices[i])):
                 idx = indices[i][j]
-                if idx == -1:
+                if idx == -1 or idx >= len(self.metadata):
                     continue
                 query_results.append((int(idx), float(distances[i][j]), self.metadata[idx]))
             results.append(query_results)
